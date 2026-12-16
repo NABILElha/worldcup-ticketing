@@ -36,6 +36,7 @@ export function initMatchFilter() {
 
             const isVisible = matchesSearch && matchesCity && matchesStage;
             card.classList.toggle('hidden', !isVisible);
+            card.setAttribute('aria-hidden', String(!isVisible));
 
             if (isVisible) visibleCount += 1;
         });
@@ -48,6 +49,8 @@ export function initMatchFilter() {
         if (grid && emptyState) {
             grid.classList.toggle('hidden', visibleCount === 0);
             emptyState.classList.toggle('hidden', visibleCount > 0);
+            grid.setAttribute('aria-hidden', String(visibleCount === 0));
+            emptyState.setAttribute('aria-hidden', String(visibleCount > 0));
         }
     };
 

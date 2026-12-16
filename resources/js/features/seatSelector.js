@@ -63,12 +63,12 @@ function initZoneSelection() {
             if (available <= 0) return;
 
             zoneCards.forEach((c) => {
-                c.classList.remove('border-slate-900', 'ring-2', 'ring-slate-900/10', 'bg-slate-50');
-                c.classList.add('border-slate-200', 'bg-white');
+                c.classList.remove('zone-card-selected');
+                c.setAttribute('aria-pressed', 'false');
             });
 
-            card.classList.remove('border-slate-200', 'bg-white');
-            card.classList.add('border-slate-900', 'ring-2', 'ring-slate-900/10', 'bg-slate-50');
+            card.classList.add('zone-card-selected');
+            card.setAttribute('aria-pressed', 'true');
 
             selectedZone = {
                 id: card.dataset.zoneId,
