@@ -1,7 +1,9 @@
+import { initMatchFilter } from './features/matchFilter';
+import { initSeatSelector } from './features/seatSelector';
+import { initPaymentForm } from './features/paymentForm';
 
-
-import Alpine from 'alpinejs';
-
-window.Alpine = Alpine;
-
-Alpine.start();
+document.addEventListener('DOMContentLoaded', () => {
+    initMatchFilter();
+    initSeatSelector();
+    initPaymentForm();
+});
